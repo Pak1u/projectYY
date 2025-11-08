@@ -13,3 +13,5 @@ database/tmp_indexes/
 .idea/
 *.log
 *.pdf
+database/faiss_db_FULL2
+database/standard_clauses_db

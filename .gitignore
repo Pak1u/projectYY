@@ -1,57 +1,17 @@
-# Python
 .venv
+__pycache__
+.env
 __pycache__/
 *.pyc
-*.pyo
-*.pyd
-.Python
-
-# Environment variables
 .env
-.env.local
-.env.*.local
-
-# Database files (FAISS indexes - too large for git)
 *.index
-*.faiss
 *.pkl
-database/faiss_db_FULL2/
-database/standard_clauses_db/
-database/tmp_indexes/
-
-# Uploads and outputs
 uploads/
 outputs/
-*.pdf
-
-# Security - Private keys
-keys/*.pem
-keys/*.key
-*.pem
-*.key
-
-# IDE
+database/tmp_indexes/
 .vscode/
 .idea/
-*.swp
-*.swo
-*~
-
-# Logs
 *.log
-logs/
-
-# Node modules (if any)
-node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# OS
-.DS_Store
-Thumbs.db
-
-# Temporary files
-*.tmp
-*.temp
-res.txt
+*.pdf
+database/faiss_db_FULL2/
+database/standard_clauses_db/

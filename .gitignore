@@ -1,3 +1,15 @@
-venv
+.venv
 __pycache__
 .env
+__pycache__/
+*.pyc
+.env
+*.index
+*.pkl
+uploads/
+outputs/
+database/tmp_indexes/
+.vscode/
+.idea/
+*.log
+*.pdf

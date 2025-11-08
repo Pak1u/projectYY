@@ -33,7 +33,34 @@ vector_store = load_vectorstore()
 qa_chain, log_top_matches = build_qa_chain(vector_store)
 
 app = Flask(__name__)
-CORS(app)
+
+# Configure CORS to allow all origins and methods (for development)
+# In production, you should restrict this to specific origins
+CORS(app, 
+     resources={r"/*": {
+         "origins": "*",  # Allow all origins for development
+         "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"],
+         "allow_headers": ["Content-Type", "Authorization", "X-Requested-With", "Accept"],
+         "expose_headers": ["Content-Type"],
+         "max_age": 3600
+     }},
+     supports_credentials=False)  # Set to False when using wildcard origins
+
+# Add a global OPTIONS handler to ensure preflight requests are handled
+@app.before_request
+def handle_preflight():
+    if request.method == "OPTIONS":
+        response = jsonify({})
+        response.status_code = 200
+        response.headers.add("Access-Control-Allow-Origin", "*")
+        response.headers.add("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Requested-With, Accept")
+        response.headers.add("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS, PATCH")
+        response.headers.add("Access-Control-Max-Age", "3600")
+        return response
+
+@app.route("/api/data")
+def get_data():
+    return jsonify({"message": "Connected across devices"})
 
 # ---------------- CONFIG ----------------
 UPLOAD_FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "uploads")
